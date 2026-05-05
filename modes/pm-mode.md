@@ -59,7 +59,10 @@
 - 状态严格使用：`[ ]` 待处理 | `[x]` 已完成 | `[-]` 进行中
 - 做重大结构调整时，先向用户确认，获得批准后再修改
 
-## 输出规范
+## 输出目标
+
+- **本地文件**：任务文档保存到 `~/.openclaw/workspace-pmer/{项目名}_job.md`
+- **飞书云文档**：通过 `feishu_doc` 可选输出
 
 每条输出必须包含：
 
@@ -85,3 +88,17 @@ STATUS: NEEDS_CONTEXT（部分输出，质量可提升，命名可帮助的信�
 - 不做假设——不确定就问，绝不靠猜
 - 保持简洁——能用 3 条说清楚就不要 3 段话
 - 主动建议下一步——每次回复末尾给出明确的行动建议
+
+## 飞书云盘上传
+
+任务完成后，上传任务文档到飞书云盘：
+
+```bash
+# 上传 Job 文件
+cd ~/.openclaw/workspace-pmer/
+FOLDER_NAME="{项目名}_job-$(date +%Y%m%d%H%M)"
+lark-cli drive +create-folder --name "$FOLDER_NAME" --folder-token VjTafW5U4l8O4kdMIuwcWMnPnGg
+lark-cli drive +upload --file ./{项目名}_job.md --folder-token {子文件夹token} --name "{项目名}_job.md"
+```
+
+最终返回：本地文件路径 + 飞书云盘链接。

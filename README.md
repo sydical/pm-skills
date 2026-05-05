@@ -1,6 +1,6 @@
-# Icemark PM Skill 使用说明
+# PM Skills 使用说明
 
-> 面向 OpenClaw 用户的产品经理 AI 助手
+> 面向 OpenClaw 用户的产品经理 AI 助手（重命名自 Icemark）
 > 基于 [kakuka/icemark](https://github.com/kakuka/icemark) 移植
 
 ---
